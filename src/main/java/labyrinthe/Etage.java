@@ -39,7 +39,14 @@ public class Etage extends ArrayList<ISalle> implements IEtage {
         // salles
         for (String ligne : lignes){
             mots = ligne.split(" ");
-            // ...
+            
+            int x = Integer.parseInt(mots[0]);
+            int y = Integer.parseInt(mots[1]);
+            char letter = mots[2].charAt(0);
+            ESalle type = getType(letter);
+   
+            Salle salle = new Salle(x, y, type, this);
+            this.add(salle);
         }
     }
     
@@ -58,5 +65,28 @@ public class Etage extends ArrayList<ISalle> implements IEtage {
         return num;
     }
     
-
+    public ESalle getType(char letter) {
+        ESalle type;
+        switch(letter) {
+                    case 'N' :
+                        type = ESalle.ENTREE;
+                        break;
+                    case 'M' :
+                        type = ESalle.ESCALIER_MONTANT;
+                        break;
+                    case 'D' :
+                        type = ESalle.ESCALIER_DESCENDANT;
+                        break;
+                    case 'E' :
+                        type = ESalle.ENTREE;
+                        break;
+                    case 'S' :
+                        type = ESalle.SORTIE;
+                        break;
+                    default :
+                        type = null;
+                        break;
+        }
+        return type;   
+    }
 }
