@@ -1,5 +1,6 @@
 package application;
 
+import java.io.IOException;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.concurrent.Task;
@@ -14,7 +15,7 @@ public class MainJavaFX extends Application {
     private Core core;
 
     @Override
-    public void start(Stage stage) {
+    public void start(Stage stage) throws IOException {
         System.out.println("...");
         core = new Core();
         core.initLabyrinthe(); // initialisation du labyrinthe
