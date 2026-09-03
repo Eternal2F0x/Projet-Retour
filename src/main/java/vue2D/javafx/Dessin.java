@@ -67,10 +67,48 @@ public class Dessin extends Canvas {
             Color c = Color.rgb(200, 200, 200);
             dessinSalle(s, c);
         }
+        dessinMurs(etage);
     }
 
     public void dessinSalle(ISalle s, Color c) {
-        // ...
+        int x = s.getX() * unite;
+        int y = s.getY() * unite;
+        
+        switch(s.getType()) {
+            case ESCALIER_MONTANT :
+                tampon.drawImage(escalierM, x, y, unite, unite);
+                break;
+            case ESCALIER_DESCENDANT :
+                tampon.drawImage(escalierD, x, y, unite, unite);
+                break;
+            default :
+                tampon.drawImage(solImage, x, y, unite, unite);
+                break;
+        }
+    }
+    
+    public void dessinMurs(IEtage etage) {
+        for (int x = 0; x < etage.getLargeur(); x++) {
+            for (int y = 0; y < etage.getHauteur(); y++) {
+
+                boolean existe = false;
+
+                for (ISalle s : etage) {
+                    if (s.getX() == x && s.getY() == y) {
+                        existe = true;
+                        break;
+                    }
+                }
+
+                if (!existe) {
+                    tampon.drawImage(murImage,
+                            x * unite,
+                            y * unite,
+                            unite,
+                            unite);
+                }
+            }
+        }
     }
 
     public void dessinPlusCourtChemin(ISprite p) {

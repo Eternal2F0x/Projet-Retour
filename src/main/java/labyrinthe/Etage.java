@@ -69,7 +69,7 @@ public class Etage extends ArrayList<ISalle> implements IEtage {
         ESalle type;
         switch(letter) {
                     case 'N' :
-                        type = ESalle.ENTREE;
+                        type = ESalle.NORMALE;
                         break;
                     case 'M' :
                         type = ESalle.ESCALIER_MONTANT;
