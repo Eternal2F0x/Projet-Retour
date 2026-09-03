@@ -101,11 +101,7 @@ public class Dessin extends Canvas {
                 }
 
                 if (!existe) {
-                    tampon.drawImage(murImage,
-                            x * unite,
-                            y * unite,
-                            unite,
-                            unite);
+                    tampon.drawImage(murImage, x * unite, y * unite, unite, unite);
                 }
             }
         }
