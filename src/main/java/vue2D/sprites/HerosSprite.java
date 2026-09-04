@@ -30,21 +30,27 @@ public class HerosSprite extends ASprite implements EventHandler<KeyEvent> {
             if (event.getCode() == KeyCode.LEFT
                     && salle.getX() < getPosition().getX()) {
                 heros.setSalleChoisie(salle);
+                setSprite(new Image("file:icons/link/LinkRunShieldL1.gif"));
+
             }
 
             if (event.getCode() == KeyCode.RIGHT
                     && salle.getX() > getPosition().getX()) {
                 heros.setSalleChoisie(salle);
+                setSprite(new Image("file:icons/link/LinkRunR1.gif"));
+
             }
 
             if (event.getCode() == KeyCode.UP
                     && salle.getY() < getPosition().getY()) {
                 heros.setSalleChoisie(salle);
+                setSprite(new Image("file:icons/link/LinkRunU1.gif"));
             }
 
             if (event.getCode() == KeyCode.DOWN
                     && salle.getY() > getPosition().getY()) {
                 heros.setSalleChoisie(salle);
+                setSprite(new Image("file:icons/link/LinkRunShieldD1.gif"));
             }
 
             if (event.getCode() == KeyCode.M

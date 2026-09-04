@@ -20,8 +20,8 @@ public abstract class ASprite implements ISprite {
 
     public ASprite(IPersonnage personnage) {
         this.personnage = personnage;
-        this.x = personnage.getPosition().getX();
-        this.y = personnage.getPosition().getY();
+        x = personnage.getPosition().getX();
+        y = personnage.getPosition().getY();
     }
     
     public void setSprite(Image sprite){

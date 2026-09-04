@@ -32,6 +32,7 @@ public class Dessin extends Canvas {
     private Image solImage;
     private Image escalierM;
     private Image escalierD;
+    private Image sortieI;
     private int tailleLinkH = 6;
     private int tailleLinkL = 2;
 
@@ -55,6 +56,7 @@ public class Dessin extends Canvas {
         solImage = new Image("file:icons/pyramide.png");
         escalierM = new Image("file:icons/up.gif");
         escalierD = new Image("file:icons/down.gif");
+        sortieI = new Image("file:icons/sortie.gif");
     }
 
     public void dessinFond() {
@@ -80,6 +82,9 @@ public class Dessin extends Canvas {
                 break;
             case ESCALIER_DESCENDANT :
                 tampon.drawImage(escalierD, x, y, unite, unite);
+                break;
+            case SORTIE:
+                tampon.drawImage(sortieI, x, y, unite, unite);
                 break;
             default :
                 tampon.drawImage(solImage, x, y, unite, unite);
