@@ -1,0 +1,61 @@
+package vue2D.sprites;
+
+import java.util.Collection;
+import javafx.event.EventHandler;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.image.Image;
+import labyrinthe.ESalle;
+import labyrinthe.ILabyrinthe;
+import labyrinthe.ISalle;
+import personnages.Heros;
+import personnages.IPersonnage;
+
+public class HerosSprite extends ASprite implements EventHandler<KeyEvent> {
+
+    private ILabyrinthe labyrinthe;
+
+    public HerosSprite(IPersonnage personnage, ILabyrinthe l) {
+        super(personnage);
+        labyrinthe = l;
+        setSprite(new Image("file:icons/link/LinkRunShieldL1.gif"));
+    }
+
+    @Override
+    public void handle(KeyEvent event) {
+        Heros heros = (Heros) personnage;
+        Collection<ISalle> salles = labyrinthe.sallesAccessibles(personnage);
+
+        for (ISalle salle : salles) {
+            if (event.getCode() == KeyCode.LEFT
+                    && salle.getX() < getPosition().getX()) {
+                heros.setSalleChoisie(salle);
+            }
+
+            if (event.getCode() == KeyCode.RIGHT
+                    && salle.getX() > getPosition().getX()) {
+                heros.setSalleChoisie(salle);
+            }
+
+            if (event.getCode() == KeyCode.UP
+                    && salle.getY() < getPosition().getY()) {
+                heros.setSalleChoisie(salle);
+            }
+
+            if (event.getCode() == KeyCode.DOWN
+                    && salle.getY() > getPosition().getY()) {
+                heros.setSalleChoisie(salle);
+            }
+
+            if (event.getCode() == KeyCode.M
+                    && salle.getType() == ESalle.ESCALIER_MONTANT) {
+                heros.setSalleChoisie(salle);
+            }
+
+            if (event.getCode() == KeyCode.D
+                    && salle.getType() == ESalle.ESCALIER_DESCENDANT) {
+                heros.setSalleChoisie(salle);
+            }
+        }
+    }
+}

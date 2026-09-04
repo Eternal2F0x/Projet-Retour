@@ -5,6 +5,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import labyrinthe.ISalle;
 import personnages.IPersonnage;
+import vue2D.AVue;
 
 /**
  *
@@ -40,6 +41,8 @@ public abstract class ASprite implements ISprite {
     @Override
     public void setPosition(ISalle s) {
         personnage.setPosition(s);
+        x = s.getX() * AVue.UNITE;
+        y = s.getY() * AVue.UNITE;
     }
 
     @Override

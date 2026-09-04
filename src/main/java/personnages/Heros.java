@@ -12,32 +12,24 @@ import labyrinthe.ISalle;
  * @author annauleau
  */
 public class Heros extends APersonnage {
-    
-    private ISalle position;
+
     private ISalle salleChoisie;
-    
+
+    public Heros(ISalle s) {
+        setPosition(s);
+        salleChoisie = s;
+    }
+
     public void setSalleChoisie(ISalle s) {
         salleChoisie = s;
     }
 
     @Override
-    public void setPosition(ISalle s){
-        position = s;
-    }
-    
-    @Override
-    public ISalle getPosition(){
-        return position;
-    }
-    
-    @Override
     public ISalle faitSonChoix(Collection<ISalle> sallesAccessibles) {
         if (sallesAccessibles.contains(salleChoisie)) {
             return salleChoisie;
-        }
-        else {
-            return position;
+        } else {
+            return getPosition();
         }
     }
-    
 }

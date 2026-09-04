@@ -16,10 +16,6 @@ public class Salle implements ISalle {
         this.type = Type;
         this.etage = Etage;
     }
-    
-    public boolean same(Salle s){
-        return s.x == this.x && s.y == this.y;
-    }
 
     @Override
     public int getX() {
@@ -66,4 +62,26 @@ public class Salle implements ISalle {
     return false;
     }
     
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+
+        if (!(obj instanceof Salle)) {
+            return false;
+        }
+
+        Salle autre = (Salle) obj;
+
+        return this.x == autre.x
+                && this.y == autre.y
+                && this.etage.getNum() == autre.etage.getNum();
+    }
+
+    @Override
+    public int hashCode() {
+        return 31 * (31 * x + y) + etage.getNum();
+    }
+
 }

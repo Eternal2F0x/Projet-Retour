@@ -2,10 +2,15 @@ package application;
 
 import java.io.IOException;
 import java.util.Collection;
+import labyrinthe.ESalle;
 import labyrinthe.ILabyrinthe;
 import labyrinthe.ISalle;
+import personnages.Heros;
+import personnages.Monstre;
 import vue2D.IVue;
+import vue2D.sprites.HerosSprite;
 import vue2D.sprites.ISprite;
+import vue2D.sprites.MonstreSprite;
 
 /**
  *
@@ -22,9 +27,24 @@ public class Core {
 
     protected void initSprites(IVue vue) {
         // creation du heros 
-        //Heros h = new personnages.Heros(labyrinthe.getEntree());
-        //this.heros = new HerosSprite(h, labyrinthe);
-        //vue.add(this.heros);
+        Heros h = new personnages.Heros(labyrinthe.getEntree());
+        this.heros = new HerosSprite(h, labyrinthe);
+        vue.add(this.heros);
+        ISalle[] salles = labyrinthe.toArray(new ISalle[0]);
+
+        for (int i = 0; i < 13; i++) {
+            ISalle salle;
+
+            do {
+                int nombre = (int) (Math.random() * salles.length);
+                salle = salles[nombre];
+            } while (salle.getType() != ESalle.NORMALE);
+
+            Monstre m = new Monstre(salle);
+            MonstreSprite sprite = new MonstreSprite(m);
+
+            vue.add(sprite);
+        }
     }
 
     protected void jeu(IVue vue) {
@@ -59,7 +79,7 @@ public class Core {
                 System.out.println("Plus que " + vue.size() + " personnages ...");
             }
 
-            temporisation(10);
+            temporisation(300);
         }
         System.out.println("Gagné!");
     }
