@@ -52,15 +52,15 @@ public class Dessin extends Canvas {
     }
 
     public void chargementImages() {
-        murImage = new Image("file:icons/mur0.gif");
-        solImage = new Image("file:icons/pyramide.png");
-        escalierM = new Image("file:icons/up.gif");
-        escalierD = new Image("file:icons/down.gif");
-        sortieI = new Image("file:icons/sortie.gif");
+        murImage = new Image("file:icons/marbre.gif");
+        solImage = new Image("file:icons/ground.gif");
+        escalierM = new Image("file:icons/uparrow.gif");
+        escalierD = new Image("file:icons/downarrow.gif");
+        sortieI = new Image("file:icons/red.gif");
     }
 
     public void dessinFond() {
-        tampon.drawImage(solImage, 0, 0, unite * largeur,
+        tampon.drawImage(murImage, 0, 0, unite * largeur,
                 unite * hauteur);
     }
 
@@ -78,9 +78,11 @@ public class Dessin extends Canvas {
         
         switch(s.getType()) {
             case ESCALIER_MONTANT :
+                tampon.drawImage(solImage, x, y, unite, unite);
                 tampon.drawImage(escalierM, x, y, unite, unite);
                 break;
             case ESCALIER_DESCENDANT :
+                tampon.drawImage(solImage, x, y, unite, unite);
                 tampon.drawImage(escalierD, x, y, unite, unite);
                 break;
             case SORTIE:
