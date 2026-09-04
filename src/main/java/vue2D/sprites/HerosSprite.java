@@ -53,12 +53,12 @@ public class HerosSprite extends ASprite implements EventHandler<KeyEvent> {
                 setSprite(new Image("file:icons/link/LinkRunShieldD1.gif"));
             }
 
-            if (event.getCode() == KeyCode.M
+            if (event.getCode() == KeyCode.SPACE
                     && salle.getType() == ESalle.ESCALIER_MONTANT) {
                 heros.setSalleChoisie(salle);
             }
 
-            if (event.getCode() == KeyCode.D
+            if (event.getCode() == KeyCode.SPACE
                     && salle.getType() == ESalle.ESCALIER_DESCENDANT) {
                 heros.setSalleChoisie(salle);
             }
