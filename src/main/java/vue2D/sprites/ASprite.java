@@ -22,8 +22,8 @@ public abstract class ASprite implements ISprite {
 
     public ASprite(IPersonnage personnage) {
         this.personnage = personnage;
-        x = personnage.getPosition().getX();
-        y = personnage.getPosition().getY();
+        x = personnage.getPosition().getX() * AVue.UNITE;
+        y = personnage.getPosition().getY() * AVue.UNITE;
         oldx = x;
         oldy = y;
     }

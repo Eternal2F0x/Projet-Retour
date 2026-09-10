@@ -11,6 +11,7 @@ import vue2D.IVue;
 import vue2D.sprites.HerosSprite;
 import vue2D.sprites.ISprite;
 import vue2D.sprites.MonstreSprite;
+import vue2D.sprites.ASprite;
 
 /**
  *

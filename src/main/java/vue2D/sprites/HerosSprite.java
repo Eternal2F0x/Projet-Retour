@@ -30,6 +30,10 @@ public class HerosSprite extends ASprite implements EventHandler<KeyEvent> {
     public void handle(KeyEvent event) {
         Heros heros = (Heros) personnage;
         Collection<ISalle> salles = labyrinthe.sallesAccessibles(personnage);
+        
+        while(mouvement()) {
+            return;
+        }
 
         for (ISalle salle : salles) {
             if (event.getCode() == KeyCode.LEFT
