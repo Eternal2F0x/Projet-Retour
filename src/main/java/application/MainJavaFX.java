@@ -6,6 +6,7 @@ import javafx.application.Application;
 import javafx.concurrent.Task;
 import javafx.stage.Stage;
 import vue2D.javafx.Vue;
+import vue2D.sprites.HerosSprite;
 
 
 /**
@@ -16,7 +17,6 @@ public class MainJavaFX extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        System.out.println("...");
         core = new Core();
         core.initLabyrinthe(); // initialisation du labyrinthe
         Vue vue = new vue2D.javafx.Vue(core.labyrinthe); // creation de la vue

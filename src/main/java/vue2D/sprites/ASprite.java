@@ -27,6 +27,10 @@ public abstract class ASprite implements ISprite {
     public void setSprite(Image sprite){
         image = sprite;
     }
+    
+    public IPersonnage getPersonnage() {
+        return personnage;
+    }
 
     @Override
     public ISalle faitSonChoix(Collection<ISalle> sallesAccessibles) {

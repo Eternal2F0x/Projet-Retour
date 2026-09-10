@@ -6,6 +6,7 @@ package personnages;
 
 import java.util.Collection;
 import labyrinthe.ISalle;
+import vue2D.sprites.HerosSprite;
 
 /**
  *
@@ -31,5 +32,9 @@ public class Heros extends APersonnage {
         } else {
             return getPosition();
         }
+    }
+
+    @Override
+    public void setGraph(ISalle s) {
     }
 }

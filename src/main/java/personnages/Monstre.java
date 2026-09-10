@@ -24,7 +24,10 @@ public class Monstre extends APersonnage {
         }
 
         int nombre = (int) (Math.random() * sallesAccessibles.size());
-
         return sallesAccessibles.toArray(new ISalle[0])[nombre];
+    }
+
+    @Override
+    public void setGraph(ISalle s) {
     }
 }
