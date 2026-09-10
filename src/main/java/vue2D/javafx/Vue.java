@@ -38,6 +38,7 @@ public class Vue extends AVue implements IVue {
         for (ISprite sprite : this) {
             if (sprite.getPosition().getEtage()
                     == labyrinthe.getEtageCourant()) {
+                sprite.animer();
                 sprite.dessiner(dessin.getGraphicsContext2D());
             }
         }

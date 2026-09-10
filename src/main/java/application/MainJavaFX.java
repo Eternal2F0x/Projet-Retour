@@ -6,7 +6,6 @@ import javafx.application.Application;
 import javafx.concurrent.Task;
 import javafx.stage.Stage;
 import vue2D.javafx.Vue;
-import vue2D.sprites.HerosSprite;
 
 
 /**

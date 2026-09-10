@@ -29,9 +29,4 @@ public class MonstreSprite extends ASprite {
     public void dessiner(GraphicsContext g) {
         g.drawImage(image, x, y, 20, 20);
     }
-
-    @Override
-    public void setGraph(ISalle s) {
-        
-    }
 }

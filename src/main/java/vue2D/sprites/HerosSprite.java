@@ -69,48 +69,4 @@ public class HerosSprite extends ASprite implements EventHandler<KeyEvent> {
             }
         }
     }
-    
-    public void animer(ISalle destination) {
-        int destinationX = destination.getX() * AVue.UNITE;
-        int destinationY = destination.getY() * AVue.UNITE;
-        
-        if (x < destinationX) {
-            x++;
-        }
-        if (y < destinationY) {
-            y++;
-        }
-        if (x > destinationX) {
-            x--;
-        }
-        if (y > destinationY) {
-            y--;
-        }
-    }
-    
-    public boolean mouvement() {
-        int destinationX = getPosition().getX() * AVue.UNITE;
-        int destinationY = getPosition().getY() * AVue.UNITE;
-        
-        if (x == destinationX && y == destinationY) {
-            return false;
-        } else {
-            return true;
-        }
-    }
-    
-    public int getX() {
-        return x;
-    }
-    
-    public int getY() {
-        return y;
-    }
-
-    @Override
-    public void setGraph(ISalle s) {
-        while (mouvement()) {
-            animer(s);
-        }
-    }
 }

@@ -60,7 +60,6 @@ public class Core {
                 Collection<ISalle> sallesAccessibles = labyrinthe.sallesAccessibles(s);
                 destination = s.faitSonChoix(sallesAccessibles); // on demande au personnage de faire son choix de salle
                 s.setPosition(destination); // deplacement
-                s.setGraph(destination); // deplacement graphique
             }
             
             // detection des collisions

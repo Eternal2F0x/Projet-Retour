@@ -16,12 +16,16 @@ public abstract class ASprite implements ISprite {
     protected IPersonnage personnage;
     protected int x;
     protected int y;
+    protected int oldx;
+    protected int oldy;
     protected Image image;
 
     public ASprite(IPersonnage personnage) {
         this.personnage = personnage;
         x = personnage.getPosition().getX();
         y = personnage.getPosition().getY();
+        oldx = x;
+        oldy = y;
     }
     
     public void setSprite(Image sprite){
@@ -51,12 +55,38 @@ public abstract class ASprite implements ISprite {
 
     @Override
     public void setCoordonnees(int X, int Y) {
+        oldx = x;
+        oldy = y;
         this.x = X;
         this.y = Y;
     }
 
     @Override
     public void dessiner(GraphicsContext g) {
-        g.drawImage(image, x, y);
+        g.drawImage(image, oldx, oldy);
+    }
+    
+    @Override
+    public void animer() {   
+        if (oldx < x) {
+            oldx++;
+        }
+        if (oldy < y) {
+            oldy++;
+        }
+        if (oldx > x) {
+            oldx--;
+        }
+        if (oldy > y) {
+            oldy--;
+        }
+    }
+    
+    public boolean mouvement() {
+        if (x == oldx && y == oldy) {
+            return false;
+        } else {
+            return true;
+        }
     }
 }

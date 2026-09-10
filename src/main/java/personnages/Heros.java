@@ -33,8 +33,4 @@ public class Heros extends APersonnage {
             return getPosition();
         }
     }
-
-    @Override
-    public void setGraph(ISalle s) {
-    }
 }
