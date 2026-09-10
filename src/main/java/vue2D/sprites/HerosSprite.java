@@ -73,4 +73,9 @@ public class HerosSprite extends ASprite implements EventHandler<KeyEvent> {
             }
         }
     }
+
+    @Override
+    public char getTypePersonnage() {
+        return 'h';
+    }
 }

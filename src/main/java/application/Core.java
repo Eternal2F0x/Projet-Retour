@@ -79,7 +79,6 @@ public class Core {
                 vue.remove(monstre);
                 vue.remove(heros);
                 System.out.println("Perdu !");
-                System.out.println("Plus que " + vue.size() + " personnages ...");
             }
 
             // vitesse de déplacement des éléments du jeu

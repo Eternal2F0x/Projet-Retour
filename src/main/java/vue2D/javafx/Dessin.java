@@ -5,11 +5,13 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
+import labyrinthe.Etage;
 import labyrinthe.ILabyrinthe;
 import labyrinthe.ISalle;
 import vue2D.AVue;
 import vue2D.sprites.ISprite;
 import labyrinthe.IEtage;
+import labyrinthe.Salle;
 
 /**
  *
@@ -70,6 +72,10 @@ public class Dessin extends Canvas {
             dessinSalle(s, c);
         }
         dessinMurs(etage);
+        
+        for (ISalle s : etage) {
+            obscurite(s);
+        }
     }
 
     public void dessinSalle(ISalle s, Color c) {
@@ -108,7 +114,9 @@ public class Dessin extends Canvas {
                 }
 
                 if (!existe) {
+                    ISalle s = new Salle(x, y, null, (Etage) labyrinthe.getEtageCourant());
                     tampon.drawImage(murImage, x * unite, y * unite, unite, unite);
+                    obscurite(s);
                 }
             }
         }
@@ -118,4 +126,38 @@ public class Dessin extends Canvas {
         // ...
     }
 
+    private void obscurite(ISalle s){
+        ISalle positionH = null;
+        for (ISprite sprite : sprites) {
+            if (sprite.getTypePersonnage()=='h') {
+                positionH = sprite.getPosition();
+                break;
+            }
+        }
+        
+        if (positionH == null) {
+            return;
+        }
+        
+        int distance = Math.abs(s.getX() - positionH.getX())
+                + Math.abs(s.getY() - positionH.getY());
+        
+        double lumiere;
+        if (distance <= 5) {
+            lumiere = 0.0;
+        } else if (distance <= 10) {
+            lumiere = 0.5;
+        } else if (distance <= 15) {
+            lumiere = 0.85;
+        } else {
+            lumiere = 1;
+        }
+        
+        tampon.setFill(Color.rgb(0, 0, 0, lumiere));
+        
+        tampon.fillRect(
+            s.getX() * unite,
+            s.getY() * unite,
+            unite, unite);
+    }
 }
