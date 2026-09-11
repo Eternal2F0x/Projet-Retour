@@ -15,10 +15,12 @@ public class Labyrinthe extends ArrayList<ISalle> implements ILabyrinthe {
 
     public Labyrinthe() throws IOException {
 
+        // Initialisation de l'étage 1 et de ses salles
         Etage etage1 = new Etage(1);
         etage1.charger("etages/etage1N.txt");
         this.addAll(etage1);
 
+        // Initialisation de l'étage 2 et de ses salles 
         Etage etage2 = new Etage(2);
         etage2.charger("etages/etage2N.txt");
         this.addAll(etage2);

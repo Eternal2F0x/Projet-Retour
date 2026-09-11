@@ -14,8 +14,10 @@ import vue2D.AVue;
 public abstract class ASprite implements ISprite {
 
     protected IPersonnage personnage;
+    // Position de sprite récente
     protected int x;
     protected int y;
+    // Position avant modification pour l'animation
     protected int oldx;
     protected int oldy;
     protected Image image;
@@ -28,6 +30,7 @@ public abstract class ASprite implements ISprite {
         oldy = y;
     }
     
+    // Mettre image du sprite
     public void setSprite(Image sprite){
         image = sprite;
     }
@@ -55,6 +58,7 @@ public abstract class ASprite implements ISprite {
 
     @Override
     public void setCoordonnees(int X, int Y) {
+        // Récupération des précédentes coordonnées
         oldx = x;
         oldy = y;
         this.x = X;
@@ -63,11 +67,13 @@ public abstract class ASprite implements ISprite {
 
     @Override
     public void dessiner(GraphicsContext g) {
+        // Dessin à l'ancienne position vers la nouvelle
         g.drawImage(image, oldx, oldy);
     }
     
     @Override
     public void animer() {   
+        // Ancienne position qui tend vers la récente à chaque passage pour créer une animation fluide
         if (oldx < x) {
             oldx++;
         }
@@ -83,10 +89,7 @@ public abstract class ASprite implements ISprite {
     }
     
     public boolean mouvement() {
-        if (x == oldx && y == oldy) {
-            return false;
-        } else {
-            return true;
-        }
+        // Condition de fin d'animation
+        return !(x == oldx && y == oldy);
     }
 }

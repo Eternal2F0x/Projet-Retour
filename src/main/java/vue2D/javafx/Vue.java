@@ -44,9 +44,13 @@ public class Vue extends AVue implements IVue {
         for (ISprite sprite : this) {
             if (sprite.getPosition().getEtage()
                     == labyrinthe.getEtageCourant()) {
+                // Animation de déplacement
                 sprite.animer();
+                // Obscurité des futurs sprites dessiner
                 obscurite(sprite, gc);
+                // Dessin des sprites
                 sprite.dessiner(gc);
+                // Opacité qui revient à la normale
                 gc.setGlobalAlpha(1.0);
             }
         }
@@ -56,6 +60,7 @@ public class Vue extends AVue implements IVue {
     public boolean add(ISprite sprite) {
         super.add(sprite);
 
+        // Evenement pour appuyer sur des touches
         if (sprite instanceof EventHandler) {
             System.out.println("registering keylistener");
             this.scene.setOnKeyPressed((EventHandler) sprite);
@@ -64,6 +69,7 @@ public class Vue extends AVue implements IVue {
         return true;
     }
     
+    //Même fonction que dessin mais avec les ISprite
     private void obscurite(ISprite s, GraphicsContext gc){
         ISalle positionH = null;
         for (ISprite sprite : this) {
@@ -91,6 +97,7 @@ public class Vue extends AVue implements IVue {
             lumiere = 0.0;
         }
         
+        // Changement de l'alpha qui est l'opacité
         gc.setGlobalAlpha(lumiere);
     }
 }

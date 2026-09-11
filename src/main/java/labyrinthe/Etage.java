@@ -43,8 +43,10 @@ public class Etage extends ArrayList<ISalle> implements IEtage {
             int x = Integer.parseInt(mots[0]);
             int y = Integer.parseInt(mots[1]);
             char letter = mots[2].charAt(0);
+            // Avec tous les éléments, de la ligne on cherche son type
             ESalle type = getType(letter);
    
+            // On créé la salle
             Salle salle = new Salle(x, y, type, this);
             this.add(salle);
         }
@@ -65,6 +67,11 @@ public class Etage extends ArrayList<ISalle> implements IEtage {
         return num;
     }
     
+    /**
+     * Méthode pour avoir avec une lettre le type de la salle qui correspond
+     * @param letter lettre de la salle
+     * @return le ESalle correspondant
+     */
     public ESalle getType(char letter) {
         ESalle type;
         switch(letter) {

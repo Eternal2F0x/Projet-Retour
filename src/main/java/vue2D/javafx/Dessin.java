@@ -24,8 +24,6 @@ public class Dessin extends Canvas {
 
     // donnees labyrinthe labyrinthe
     private ILabyrinthe labyrinthe;
-    private ISalle entree;
-    private ISalle sortie;
     private int largeur;
     private int hauteur;
 
@@ -35,15 +33,11 @@ public class Dessin extends Canvas {
     private Image escalierM;
     private Image escalierD;
     private Image sortieI;
-    private int tailleLinkH = 6;
-    private int tailleLinkL = 2;
 
     public Dessin(ILabyrinthe labyrinthe, Collection<ISprite> sprites) {
         this.labyrinthe = labyrinthe;
         this.sprites = sprites;
         this.unite = AVue.UNITE;
-        entree = labyrinthe.getEntree();
-        sortie = labyrinthe.getSortie();
         largeur = labyrinthe.getEtageCourant().getLargeur();
         hauteur = labyrinthe.getEtageCourant().getHauteur();
         setWidth(largeur * unite);
@@ -53,7 +47,7 @@ public class Dessin extends Canvas {
         dessinFond();
     }
 
-    public void chargementImages() {
+    public final void chargementImages() {
         murImage = new Image("file:icons/marbre.gif");
         solImage = new Image("file:icons/ground.gif");
         escalierM = new Image("file:icons/uparrow.gif");
@@ -61,7 +55,7 @@ public class Dessin extends Canvas {
         sortieI = new Image("file:icons/red.gif");
     }
 
-    public void dessinFond() {
+    public final void dessinFond() {
         tampon.drawImage(murImage, 0, 0, unite * largeur,
                 unite * hauteur);
     }
@@ -127,6 +121,7 @@ public class Dessin extends Canvas {
     }
 
     private void obscurite(ISalle s){
+        // Détecte la position du héros parmis tous les sprites avec la méthode getTypePersonnage()
         ISalle positionH = null;
         for (ISprite sprite : sprites) {
             if (sprite.getTypePersonnage()=='h') {
@@ -135,13 +130,16 @@ public class Dessin extends Canvas {
             }
         }
         
+        // Pour la mort pour éviter le crash
         if (positionH == null) {
             return;
         }
         
+        // Détection de la distance entre la position du héros et la salle vue
         int distance = Math.abs(s.getX() - positionH.getX())
                 + Math.abs(s.getY() - positionH.getY());
         
+        // Lumière c'est l'opacité
         double lumiere;
         if (distance <= 5) {
             lumiere = 0.0;
@@ -153,6 +151,7 @@ public class Dessin extends Canvas {
             lumiere = 1;
         }
         
+        // Ligne pour applique l'opacité
         tampon.setFill(Color.rgb(0, 0, 0, lumiere));
         
         tampon.fillRect(

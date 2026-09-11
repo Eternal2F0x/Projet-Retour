@@ -6,8 +6,6 @@ package vue2D.sprites;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
-import javafx.scene.paint.Color;
-import labyrinthe.ISalle;
 import personnages.IPersonnage;
 
 public class MonstreSprite extends ASprite {
@@ -33,6 +31,7 @@ public class MonstreSprite extends ASprite {
 
     @Override
     public char getTypePersonnage() {
+        // Pas utilisé mais peut l'être dans le futur
         return 'm';
     }
 }

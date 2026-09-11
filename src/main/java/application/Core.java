@@ -11,7 +11,6 @@ import vue2D.IVue;
 import vue2D.sprites.HerosSprite;
 import vue2D.sprites.ISprite;
 import vue2D.sprites.MonstreSprite;
-import vue2D.sprites.ASprite;
 
 /**
  *
@@ -31,7 +30,7 @@ public class Core {
         Heros h = new personnages.Heros(labyrinthe.getEntree());
         this.heros = new HerosSprite(h, labyrinthe);
         vue.add(this.heros);
-        ISalle[] salles = labyrinthe.toArray(new ISalle[0]);
+        ISalle[] salles = labyrinthe.toArray(ISalle[]::new);
 
         // creation des 13 ennemis
         for (int i = 0; i < 13; i++) {
@@ -52,7 +51,7 @@ public class Core {
 
     protected void jeu(IVue vue) {
         // boucle principale
-        ISalle destination = null;
+        ISalle destination;
         while (!labyrinthe.getSortie().equals(heros.getPosition())) {
             // ajustement etage courant: celui du héros
             labyrinthe.setEtageCourant(heros.getPosition().getEtage());

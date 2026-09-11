@@ -76,6 +76,7 @@ public class HerosSprite extends ASprite implements EventHandler<KeyEvent> {
 
     @Override
     public char getTypePersonnage() {
+        // Méthode pour récupérer le sprite du héros pour vue et son obscurité
         return 'h';
     }
 }
