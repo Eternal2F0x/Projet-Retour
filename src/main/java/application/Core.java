@@ -1,6 +1,7 @@
 package application;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Collection;
 import labyrinthe.ESalle;
 import labyrinthe.ILabyrinthe;
@@ -30,20 +31,24 @@ public class Core {
         Heros h = new personnages.Heros(labyrinthe.getEntree());
         this.heros = new HerosSprite(h, labyrinthe);
         vue.add(this.heros);
-        ISalle[] salles = labyrinthe.toArray(ISalle[]::new);
+        ArrayList<ISalle> salles;
+        salles = new ArrayList(labyrinthe);
 
         // creation des 13 ennemis
+        int nombre;
+        Monstre m;
+        MonstreSprite sprite;
         for (int i = 0; i < 13; i++) {
             ISalle salle;
 
             // salle d'apparition du monstre
             do {
-                int nombre = (int) (Math.random() * salles.length);
-                salle = salles[nombre];
+                nombre = (int) (Math.random() * salles.size()-1);
+                salle = salles.get(nombre);
             } while (salle.getType() != ESalle.NORMALE);
 
-            Monstre m = new Monstre(salle);
-            MonstreSprite sprite = new MonstreSprite(m);
+            m = new Monstre(salle);
+            sprite = new MonstreSprite(m);
 
             vue.add(sprite);
         }
